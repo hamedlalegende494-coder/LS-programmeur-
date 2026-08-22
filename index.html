@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a1230">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LS Programmeur">
+<meta name="format-detection" content="telephone=no">
+<title>LS Programmeur — HTML · CSS · JavaScript</title>
+<link id="favicon" rel="icon" type="image/png" href="icon-192.png">
+<link id="apple-icon" rel="apple-touch-icon" href="icon-192.png">
+<link id="manifest-link" rel="manifest" href="manifest.json">
+<style>
+  :root{
+    --bg: #0a1230;
+    --panel: #101a3d;
+    --panel-2: #0b1533;
+    --line: #21306a;
+    --ink: #e7ecf7;
+    --ink-dim: #93a0c4;
+    --gold: #f5b942;
+    --gold-2: #ffd873;
+    --blue: #2f8fdb;
+    --blue-2: #1e6fd9;
+    --html-red: #e34c26;
+    --css-blue: #1f72c9;
+    --js-yellow: #f0db4f;
+    --danger: #ff6b6b;
+    --mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    padding-top:env(safe-area-inset-top);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+
+  header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 20px;
+    background:linear-gradient(180deg, var(--panel-2), var(--bg));
+    border-bottom:2px solid var(--line);
+    flex-shrink:0;
+    flex-wrap:wrap;
+    gap:12px;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.35);
+  }
+  .brand{ display:flex; align-items:center; gap:12px; }
+  .brand .logo-badge{
+    width:42px; height:42px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, var(--blue), var(--panel-2) 70%);
+    border:2px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--mono);
+    font-weight:800;
+    font-size:15px;
+    color:var(--gold-2);
+    flex-shrink:0;
+    box-shadow: 0 0 10px rgba(245,185,66,0.35);
+  }
+  .brand .titles{ display:flex; flex-direction:column; gap:2px; }
+  .brand .mark{
+    font-family:var(--sans);
+    font-weight:800;
+    font-size:22px;
+    letter-spacing:0.3px;
+    background: linear-gradient(90deg, var(--gold-2), var(--blue));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    line-height:1.1;
+  }
+  .brand .sub{ font-size:12px; font-family:var(--mono); letter-spacing:0.5px; display:flex; gap:6px; }
+  .brand .sub .h{ color:var(--html-red); font-weight:700; }
+  .brand .sub .c{ color:var(--css-blue); font-weight:700; }
+  .brand .sub .j{ color:var(--js-yellow); font-weight:700; }
+  .brand .sub .sep{ color:var(--ink-dim); }
+
+  .actions{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  button{
+    font-family:var(--sans);
+    font-size:14px;
+    font-weight:600;
+    border:none;
+    padding:11px 18px;
+    border-radius:10px;
+    cursor:pointer;
+    transition:all .15s ease;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.25);
+  }
+  button:active{ transform:translateY(2px); box-shadow:none; }
+
+  button.act-run{ background:var(--blue-2); color:#fff; }
+  button.act-run:hover{ background:var(--blue); }
+
+  button.act-mode{ background:#7c5cff; color:#fff; }
+  button.act-mode:hover{ filter:brightness(1.1); }
+
+  button.act-tab{ background:transparent; color:var(--ink); border:2px solid var(--line); }
+  button.act-tab:hover{ border-color:var(--blue); color:var(--blue); }
+
+  button.act-download{ background:var(--html-red); color:#fff; }
+  button.act-download:hover{ filter:brightness(1.1); }
+
+  button.act-projects{ background:transparent; color:var(--gold-2); border:2px solid var(--gold); }
+  button.act-projects:hover{ background:rgba(245,185,66,0.1); }
+
+  button.primary{
+    background: linear-gradient(90deg, var(--gold), var(--gold-2));
+    color:#231604;
+    font-weight:800;
+  }
+  button.primary:hover{ filter:brightness(1.06); }
+
+  button.ghost{ background:transparent; color:var(--ink-dim); box-shadow:none; padding:8px 10px; }
+  button.ghost:hover{ color:var(--gold-2); }
+  button.small{ padding:8px 12px; font-size:13px; }
+
+  main{
+    flex:1;
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    min-height:0;
+  }
+  .editor-side{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    border-right:1px solid var(--line);
+  }
+  .editor-tab{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:7px 14px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:1px;
+    text-transform:uppercase;
+    background:var(--panel);
+    color:var(--ink-dim);
+    border-bottom:1px solid var(--line);
+    flex-shrink:0;
+  }
+  .editor-tab .dot{ width:7px; height:7px; border-radius:50%; background:var(--gold); flex-shrink:0; }
+  .editor-tab .hint{ margin-left:auto; text-transform:none; letter-spacing:0; color:#4a5768; font-size:11px; }
+  #view-split{ display:flex; flex-direction:column; }
+  .split-editor{
+    display:flex;
+    flex-direction:column;
+    flex:1;
+    min-height:0;
+    border-bottom:1px solid var(--line);
+  }
+  .split-editor:last-child{ border-bottom:none; }
+  .split-editor textarea{
+    flex:1;
+    resize:none;
+    border:none;
+    outline:none;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--mono);
+    font-size:13px;
+    line-height:1.6;
+    padding:12px 14px;
+    tab-size:2;
+  }
+  .tab-html .dot{ background:#ff8a4c; }
+  .tab-css .dot{ background:#4fd1c5; }
+  .tab-js .dot{ background:#f0d95c; }
+  #code{
+    flex:1;
+    resize:none;
+    border:none;
+    outline:none;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--mono);
+    font-size:13px;
+    line-height:1.65;
+    padding:14px 16px;
+    tab-size:2;
+  }
+  #code::placeholder{ color:#3d4a5a; }
+
+  .preview-side{ display:flex; flex-direction:column; min-width:0; background:#fff; }
+  .preview-bar{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:7px 14px;
+    background:var(--panel);
+    border-bottom:1px solid var(--line);
+    font-family:var(--mono);
+    font-size:11px;
+    color:var(--ink-dim);
+    flex-shrink:0;
+  }
+  iframe{ flex:1; border:none; width:100%; }
+
+  .drawer{
+    position:fixed;
+    top:0; right:0;
+    width:340px;
+    max-width:92vw;
+    height:100%;
+    background:var(--panel-2);
+    border-left:1px solid var(--line);
+    transform:translateX(100%);
+    transition:transform .2s ease;
+    z-index:20;
+    display:flex;
+    flex-direction:column;
+  }
+  .drawer.open{ transform:translateX(0); }
+  .drawer-head{
+    padding:16px 18px;
+    border-bottom:1px solid var(--line);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-shrink:0;
+  }
+  .drawer-head h3{ margin:0; font-size:14px; font-family:var(--mono); color:var(--gold); }
+  .drawer-body{ padding:14px 18px; overflow-y:auto; flex:1; }
+  .drawer-body label{ font-size:11px; color:var(--ink-dim); text-transform:uppercase; letter-spacing:0.5px; }
+  .drawer-body input[type=text]{
+    width:100%;
+    margin:6px 0 16px;
+    padding:8px 10px;
+    background:var(--bg);
+    border:1px solid var(--line);
+    border-radius:6px;
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:13px;
+  }
+  .project-item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 12px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:6px;
+    margin-bottom:8px;
+    gap:8px;
+  }
+  .project-item .name{ font-size:13px; font-weight:500; word-break:break-word; }
+  .project-item .date{ font-size:11px; color:var(--ink-dim); }
+  .project-item .row-actions{ display:flex; gap:6px; flex-shrink:0; }
+  .empty-state{
+    color:var(--ink-dim);
+    font-size:13px;
+    text-align:center;
+    padding:30px 10px;
+    line-height:1.6;
+  }
+  .overlay{ position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:15; display:none; }
+  .overlay.show{ display:block; }
+  .toast{
+    position:fixed;
+    bottom:20px;
+    left:50%;
+    transform:translateX(-50%) translateY(20px);
+    background:var(--gold);
+    color:#20160a;
+    padding:10px 20px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:600;
+    opacity:0;
+    pointer-events:none;
+    transition:all .25s ease;
+    z-index:30;
+  }
+  .toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  @media (max-width: 760px){
+    main{ grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+    .editor-side{ border-right:none; border-bottom:1px solid var(--line); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo-badge">LS</div>
+    <div class="titles">
+      <span class="mark">LS Programmeur</span>
+      <span class="sub"><span class="h">HTML</span><span class="sep">·</span><span class="c">CSS</span><span class="sep">·</span><span class="j">JavaScript</span></span>
+    </div>
+  </div>
+  <div class="actions">
+    <button class="act-run small" id="btn-run">▶ Exécuter</button>
+    <button class="act-mode small" id="btn-toggle-mode">🔀 Vue séparée</button>
+    <button class="act-tab small" id="btn-open-tab">Ouvrir dans un onglet</button>
+    <button class="act-download small" id="btn-download">⬇ Télécharger</button>
+    <button class="act-projects small" id="btn-projects">📁 Mes projets</button>
+    <button class="primary small" id="btn-save">💾 Enregistrer</button>
+    <button class="act-tab small" id="btn-install" style="display:none;">📲 Installer l'app</button>
+  </div>
+</header>
+
+<main>
+  <div class="editor-side" id="view-single">
+    <div class="editor-tab">
+      <span class="dot"></span>index.html
+      <span class="hint">CSS dans &lt;style&gt;, JS dans &lt;script&gt;</span>
+    </div>
+    <textarea id="code" spellcheck="false"></textarea>
+  </div>
+
+  <div class="editor-side" id="view-split" style="display:none;">
+    <div class="split-editor">
+      <div class="editor-tab tab-html"><span class="dot"></span>HTML</div>
+      <textarea id="code-html" spellcheck="false" placeholder="&lt;h1&gt;Bonjour !&lt;/h1&gt;"></textarea>
+    </div>
+    <div class="split-editor">
+      <div class="editor-tab tab-css"><span class="dot"></span>CSS</div>
+      <textarea id="code-css" spellcheck="false" placeholder="h1 { color: teal; }"></textarea>
+    </div>
+    <div class="split-editor">
+      <div class="editor-tab tab-js"><span class="dot"></span>JavaScript</div>
+      <textarea id="code-js" spellcheck="false" placeholder="console.log('salut');"></textarea>
+    </div>
+  </div>
+  <div class="preview-side">
+    <div class="preview-bar">
+      <span>APERÇU EN DIRECT</span>
+      <span id="preview-status">à jour</span>
+    </div>
+    <iframe id="preview" title="aperçu"></iframe>
+  </div>
+</main>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>Mes projets</h3>
+    <button class="ghost small" id="btn-close-drawer">✕</button>
+  </div>
+  <div class="drawer-body">
+    <label for="project-name">Nom du projet à enregistrer</label>
+    <input type="text" id="project-name" placeholder="ex : ma page d'accueil">
+    <div id="projects-list"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ---- Service worker : activation du mode hors-ligne ----
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {
+      // Échoue silencieusement si le site n'est pas servi en https (ex: fichier local)
+    });
+  });
+}
+
+// ---- Bouton d'installation (nécessite que le fichier soit hébergé en https) ----
+let deferredInstallPrompt = null;
+const btnInstall = document.getElementById('btn-install');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  btnInstall.style.display = 'inline-block';
+});
+
+btnInstall.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) {
+    showToast("Installation indisponible : héberge ce fichier en ligne (https) pour l'activer");
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  const { outcome } = await deferredInstallPrompt.userChoice;
+  if (outcome === 'accepted') showToast('Application installée ✓');
+  deferredInstallPrompt = null;
+  btnInstall.style.display = 'none';
+});
+
+window.addEventListener('appinstalled', () => {
+  showToast('LS Programmeur est maintenant installé ✓');
+  btnInstall.style.display = 'none';
+});
+
+
+const codeEl = document.getElementById('code');
+const codeHtmlEl = document.getElementById('code-html');
+const codeCssEl = document.getElementById('code-css');
+const codeJsEl = document.getElementById('code-js');
+const viewSingle = document.getElementById('view-single');
+const viewSplit = document.getElementById('view-split');
+const btnToggleMode = document.getElementById('btn-toggle-mode');
+const iframe = document.getElementById('preview');
+const status = document.getElementById('preview-status');
+
+let mode = 'single'; // 'single' ou 'split'
+
+const DEFAULT_CODE = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      padding: 40px;
+      background: #f4f6f8;
+    }
+    h1 { color: #2a6f97; }
+    button {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 6px;
+      background: #2a6f97;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Bonjour le monde 👋</h1>
+  <p>Écris ton HTML, ton CSS et ton JavaScript ici, dans un seul fichier.</p>
+  <button id="btn">Clique-moi</button>
+
+  <script>
+    document.getElementById('btn').addEventListener('click', () => {
+      alert('Bravo, ça marche !');
+    });
+  <\/script>
+
+</body>
+</html>`;
+
+codeEl.value = DEFAULT_CODE;
+
+// ---- Extraction / fusion HTML+CSS+JS ----
+function splitCombined(source){
+  let html = source;
+  let css = '';
+  let js = '';
+
+  const styleMatch = html.match(/<style[^>]*>([\s\S]*?)<\/style>/i);
+  if (styleMatch){
+    css = styleMatch[1].trim();
+    html = html.replace(styleMatch[0], '');
+  }
+  const scriptMatch = html.match(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/i);
+  if (scriptMatch){
+    js = scriptMatch[1].trim();
+    html = html.replace(scriptMatch[0], '');
+  }
+  html = html
+    .replace(/<!DOCTYPE[^>]*>/i, '')
+    .replace(/<\/?html[^>]*>/gi, '')
+    .replace(/<\/?head[^>]*>/gi, '')
+    .replace(/<\/?body[^>]*>/gi, '')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  return { html, css, js };
+}
+
+function mergeSplit(html, css, js){
+  return `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+${css}
+  </style>
+</head>
+<body>
+${html}
+
+  <script>
+${js}
+  <\/script>
+</body>
+</html>`;
+}
+
+function getCombinedCode(){
+  return mode === 'single' ? codeEl.value : mergeSplit(codeHtmlEl.value, codeCssEl.value, codeJsEl.value);
+}
+
+function switchToSplit(){
+  const parts = splitCombined(codeEl.value);
+  codeHtmlEl.value = parts.html;
+  codeCssEl.value = parts.css;
+  codeJsEl.value = parts.js;
+  viewSingle.style.display = 'none';
+  viewSplit.style.display = 'flex';
+  mode = 'split';
+  btnToggleMode.textContent = '🔗 Vue unifiée';
+}
+
+function switchToSingle(){
+  codeEl.value = mergeSplit(codeHtmlEl.value, codeCssEl.value, codeJsEl.value);
+  viewSplit.style.display = 'none';
+  viewSingle.style.display = 'flex';
+  mode = 'single';
+  btnToggleMode.textContent = '🔀 Vue séparée';
+}
+
+btnToggleMode.addEventListener('click', () => {
+  if (mode === 'single') switchToSplit();
+  else switchToSingle();
+});
+
+function runPreview(){
+  iframe.srcdoc = getCombinedCode();
+  status.textContent = 'à jour';
+}
+
+let debounce;
+function onEdit(){
+  status.textContent = 'modification...';
+  clearTimeout(debounce);
+  debounce = setTimeout(runPreview, 500);
+}
+codeEl.addEventListener('input', onEdit);
+[codeHtmlEl, codeCssEl, codeJsEl].forEach(el => el.addEventListener('input', onEdit));
+
+document.getElementById('btn-run').addEventListener('click', runPreview);
+
+document.getElementById('btn-open-tab').addEventListener('click', () => {
+  const w = window.open('', '_blank');
+  if (w) {
+    w.document.open();
+    w.document.write(getCombinedCode());
+    w.document.close();
+  } else {
+    showToast('Autorise les pop-ups pour ouvrir dans un onglet');
+  }
+});
+
+document.getElementById('btn-download').addEventListener('click', () => {
+  const blob = new Blob([getCombinedCode()], { type: 'text/html' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ma-page.html';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Fichier téléchargé ✓');
+});
+
+// ---- Sauvegarde locale ----
+const STORAGE_PREFIX = 'atelier:project:';
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+const nameInput = document.getElementById('project-name');
+const listEl = document.getElementById('projects-list');
+const toast = document.getElementById('toast');
+
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+function openDrawer(){
+  drawer.classList.add('open');
+  overlay.classList.add('show');
+  loadProjectList();
+}
+function closeDrawer(){
+  drawer.classList.remove('open');
+  overlay.classList.remove('show');
+}
+document.getElementById('btn-projects').addEventListener('click', openDrawer);
+document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+overlay.addEventListener('click', closeDrawer);
+
+function saveProject(){
+  const name = nameInput.value.trim() || `projet-${Date.now()}`;
+  const key = STORAGE_PREFIX + name;
+  const data = { name, code: getCombinedCode(), savedAt: new Date().toISOString() };
+  try{
+    localStorage.setItem(key, JSON.stringify(data));
+    showToast(`« ${name} » enregistré ✓`);
+    nameInput.value = '';
+    if (drawer.classList.contains('open')) loadProjectList();
+  } catch(e){
+    showToast("Erreur : impossible d'enregistrer");
+    console.error(e);
+  }
+}
+document.getElementById('btn-save').addEventListener('click', saveProject);
+
+function getAllProjects(){
+  const items = [];
+  for (let i = 0; i < localStorage.length; i++){
+    const key = localStorage.key(i);
+    if (key && key.startsWith(STORAGE_PREFIX)){
+      try{ items.push(JSON.parse(localStorage.getItem(key))); }
+      catch(e){ /* entrée corrompue, on l'ignore */ }
+    }
+  }
+  return items;
+}
+
+function loadProjectList(){
+  try{
+    const items = getAllProjects();
+    if (items.length === 0){
+      listEl.innerHTML = "<div class=\"empty-state\">Aucun projet enregistré pour l'instant.<br>Donne un nom ci-dessus et clique sur « Enregistrer ».</div>";
+      return;
+    }
+    items.sort((a,b) => (b.savedAt || '').localeCompare(a.savedAt || ''));
+    listEl.innerHTML = '';
+    items.forEach(p => {
+      const div = document.createElement('div');
+      div.className = 'project-item';
+      const dateStr = p.savedAt ? new Date(p.savedAt).toLocaleString('fr-FR') : '';
+      div.innerHTML = `
+        <div>
+          <div class="name">${escapeHtml(p.name)}</div>
+          <div class="date">${dateStr}</div>
+        </div>
+        <div class="row-actions">
+          <button class="small" data-action="load" data-name="${escapeHtml(p.name)}">Ouvrir</button>
+          <button class="small" data-action="delete" data-name="${escapeHtml(p.name)}" style="color:var(--danger);border-color:var(--danger);">🗑</button>
+        </div>`;
+      listEl.appendChild(div);
+    });
+  } catch(e){
+    listEl.innerHTML = '<div class="empty-state">Impossible de charger les projets.</div>';
+    console.error(e);
+  }
+}
+
+listEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('button[data-action]');
+  if (!btn) return;
+  const action = btn.dataset.action;
+  const name = btn.dataset.name;
+  const key = STORAGE_PREFIX + name;
+  if (action === 'load'){
+    try{
+      const raw = localStorage.getItem(key);
+      if (raw){
+        const p = JSON.parse(raw);
+        if (mode === 'split') switchToSingle();
+        codeEl.value = p.code || '';
+        runPreview();
+        closeDrawer();
+        showToast(`« ${name} » chargé`);
+      }
+    } catch(err){
+      showToast('Impossible de charger ce projet');
+    }
+  } else if (action === 'delete'){
+    if (!confirm(`Supprimer « ${name} » ?`)) return;
+    try{
+      localStorage.removeItem(key);
+      showToast(`« ${name} » supprimé`);
+      loadProjectList();
+    } catch(err){
+      showToast('Impossible de supprimer');
+    }
+  }
+});
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+runPreview();
+</script>
+</body>
+</html>
